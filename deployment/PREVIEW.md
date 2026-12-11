@@ -41,13 +41,12 @@ resulting files.
 modal deploy deployment/modal_preview.py
 ```
 
-The deployed preview is public (`modal.asgi_app(requires_proxy_auth=False)`) so it can be shared
-as a portfolio link. Set `requires_proxy_auth=True` in `deployment/modal_preview.py` and redeploy
-to restrict it to a Modal proxy auth token. The preview scales down after 30 seconds of inactivity
-and runs at most one container.
-
-Current deployment:
-`https://ali-nadhir1999-xcortex-research--xcortex-web-preview-serve.us-east.modal.run`
+The preview is the private FastAPI backend for the Vercel application in `deployment/vercel`.
+It uses `modal.asgi_app(requires_proxy_auth=True)`; the Vercel function authenticates with
+`XCORTEX_MODAL_URL`, `XCORTEX_MODAL_PROXY_KEY`, and `XCORTEX_MODAL_PROXY_SECRET`. See
+[vercel/README.md](vercel/README.md) for the proxy side. Set `requires_proxy_auth=False` only if
+you deliberately want a direct public link instead. The preview scales down after 30 seconds of
+inactivity and runs at most one container.
 
 ## Reasoner selection
 

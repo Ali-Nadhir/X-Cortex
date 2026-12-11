@@ -29,9 +29,9 @@ preview_state = modal.Volume.from_name("xcortex-web-preview-state", create_if_mi
     secrets=[modal.Secret.from_name("xcortex-web-preview")],
 )
 @modal.concurrent(max_inputs=4)
-# Public demo link. Set requires_proxy_auth=True to restrict it to a Modal
-# proxy auth token instead.
-@modal.asgi_app(requires_proxy_auth=False)
+# Private backend for the Vercel proxy, which authenticates with the Modal
+# proxy key/secret. Set requires_proxy_auth=False only for a direct public link.
+@modal.asgi_app(requires_proxy_auth=True)
 def serve():
     from xcortex.cloud.runtime import cloud_settings
     from xcortex.config import ApiEndpoint, ApiSettings

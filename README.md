@@ -139,17 +139,11 @@ python examples/function_calling.py
 
 ## Deployment
 
-`deployment/modal_preview.py` serves the application on an L40S GPU with the models mounted from
-volumes and preview-only state. Setup, indexing, and deploy commands are in
-[deployment/PREVIEW.md](deployment/PREVIEW.md).
-
-```bash
-modal run --detach deployment/modal_preview_setup.py::build_index
-modal deploy deployment/modal_preview.py
-```
-
-The preview scales to zero after 30 seconds idle and runs at most one container. Proxy
-authentication is enabled by default; disable it only for a deliberately public link.
+Deployment files are kept in `deployment/` and are not required to run the application locally.
+`deployment/modal_preview.py` serves the FastAPI workspace on a GPU with models mounted from
+volumes; `deployment/vercel` packages the static interface behind a proxy. Their notes are in
+[deployment/PREVIEW.md](deployment/PREVIEW.md) and
+[deployment/vercel/README.md](deployment/vercel/README.md).
 
 ## Configuration
 
