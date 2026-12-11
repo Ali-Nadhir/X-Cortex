@@ -1,9 +1,9 @@
-# X-Cortex
+﻿# X-Cortex
 
 **Agentic AI for evidence-augmented radiograph reasoning.**
 
 [![Python](https://img.shields.io/badge/Python-3.11-3776ab?logo=python&logoColor=white)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/Tests-567%20passed-brightgreen)](#testing)
+[![Tests](https://img.shields.io/badge/Tests-574%20passed-brightgreen)](#testing)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Deployment](https://img.shields.io/badge/Deploy-Modal%20GPU-7c3aed)](deployment/PREVIEW.md)
 
@@ -17,7 +17,7 @@ OpenAI-compatible LLM APIs, with optional model-driven function calling for agen
 
 ## Features
 
-- **Fixed, auditable workflow.** `collect → assemble → reason → format` in LangGraph. Evidence is
+- **Fixed, auditable workflow.** `collect â†’ assemble â†’ reason â†’ format` in LangGraph. Evidence is
   gathered before the single reasoning pass, so the model's inputs are explicit and reproducible.
 - **Whole-image reference retrieval.** MedSigLIP embeddings over a Chroma index, with anatomy,
   patient, study, and duplicate exclusions.
@@ -177,7 +177,7 @@ hosted reasoner for interactive work.
 ## Testing
 
 ```bash
-python -m pytest -q      # 567 tests, no model downloads required
+python -m pytest -q      # 574 tests, no model downloads required
 pyright                  # static analysis
 ```
 
@@ -186,10 +186,10 @@ local fixtures; it does not run clinical evaluation.
 
 ## Documentation
 
-- [architecture.md](architecture.md) — workflow and image/context interfaces
-- [deployment/PREVIEW.md](deployment/PREVIEW.md) — preview setup and deployment
-- [project_context.md](project_context.md) — implementation snapshot and research scope
-- [docs/research](docs/research) — research planning records
+- [architecture.md](architecture.md) â€” workflow and image/context interfaces
+- [deployment/PREVIEW.md](deployment/PREVIEW.md) â€” preview setup and deployment
+- [project_context.md](project_context.md) â€” implementation snapshot and research scope
+- [docs/research](docs/research) â€” research planning records
 
 ## Limitations
 

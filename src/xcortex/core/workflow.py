@@ -23,7 +23,18 @@ from .detector_evidence import unify_detector_evidence
 from .messages import EvidenceBundle, Study
 from ..report.prompts import MCQ_SYSTEM_PROMPT, SYSTEM_PROMPT, build_user_prompt
 from ..report.schema import report_schema_for_options, validate_mcq_options, validate_report_for_options
-from ..utils.jsonutil import extract_json
+from ..utils.jsonutil import describe_json_failure, extract_json
+
+
+def invalid_json_message(raw_text: str | None, *, excerpt_chars: int = 240) -> str:
+    """Describe a failed single generation with its cause and a bounded excerpt."""
+    reason = describe_json_failure(raw_text)
+    excerpt = (raw_text or "").strip()[-excerpt_chars:]
+    suffix = f" Response tail: {excerpt!r}" if excerpt else ""
+    return (
+        "reasoner returned invalid JSON after its single permitted generation; "
+        f"no automatic retry was made. {reason}.{suffix}"
+    )
 
 
 class WorkflowError(RuntimeError):
@@ -220,7 +231,7 @@ class AnalysisWorkflow:
                 raise WorkflowError("the reason node did not supply its single response")
             data = extract_json(raw_text)
             if data is None:
-                raise WorkflowError("reasoner returned invalid JSON after its single permitted generation; no automatic retry was made")
+                raise WorkflowError(invalid_json_message(raw_text))
             try:
                 report = validate_report_for_options(data, state.get("mcq_options"))
             except (ValidationError, ValueError) as exc:
