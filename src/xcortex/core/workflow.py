@@ -19,6 +19,7 @@ from langsmith import tracing_context
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from .execution import cancellation_scope, check_cancelled
+from .detector_evidence import unify_detector_evidence
 from .messages import EvidenceBundle, Study
 from ..report.prompts import MCQ_SYSTEM_PROMPT, SYSTEM_PROMPT, build_user_prompt
 from ..report.schema import report_schema_for_options, validate_mcq_options, validate_report_for_options
@@ -72,16 +73,19 @@ class AnalysisState(TypedDict, total=False):
 
 
 def assemble_packet(bundle: EvidenceBundle, run_dir: Path) -> ContextPacket:
-    """Attach every supplied reference/overlay with unambiguous image IDs."""
+    """Attach Q0, one unified detector view, and every retrieved reference."""
     if not bundle.normalized_image_path:
         raise WorkflowError("pipeline did not produce a normalized image for the reasoner")
+    unified = unify_detector_evidence(bundle, run_dir)
+    unified_sources = set(unified.payload["source_evidence_ids"]) if unified else set()
     images = [ContextImage(
         id="Q0", role="query", path=bundle.normalized_image_path,
         url=f"/a/{bundle.run_id}/normalized.png",
         description="Original current-study radiograph without auxiliary annotations; independently inspect this image.",
     )]
     references = 0
-    for item in bundle.items:
+    ordered_items = ([unified] if unified is not None else []) + [item for item in bundle.items if item is not unified]
+    for item in ordered_items:
         matches = item.payload.get("matches", []) if item.tool in {"rag", "retrieval"} else []
         reference_artifacts = [a for a in item.artifacts if a.kind == "reference"]
         if matches and len(reference_artifacts) != len(matches):
@@ -93,6 +97,8 @@ def assemble_packet(bundle: EvidenceBundle, run_dir: Path) -> ContextPacket:
             if artifact.kind not in {"overlay", "reference"}:
                 continue
             if artifact.kind == "overlay":
+                if item.id in unified_sources:
+                    continue
                 auxiliary_count = sum(image.role == "auxiliary" for image in images)
                 images.append(ContextImage(
                     id=f"Q{auxiliary_count + 1}", role="auxiliary",
@@ -112,7 +118,7 @@ def assemble_packet(bundle: EvidenceBundle, run_dir: Path) -> ContextPacket:
                     path=str(run_dir / artifact.name), url=artifact.url,
                     source_evidence_id=item.id,
                     reference_case_id=str(match.get("case_id", "unknown")),
-                    description="Retrieved reference case from another patient. Its diagnosis and measurements do not belong to Q0.",
+                    description="Retrieved reference image, distinct from Q0; patient disjointness depends on available metadata. Its labels and measurements are reference context, not query findings.",
                 ))
     return ContextPacket(images=images, reference_count=references)
 

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "glint-yolo-dev-candidate-v2",
+  "flag_rule": "score > cut",
+  "detectors": {
+    "yolo": {
+      "role": "location",
+      "cut": 0.25,
+      "development_normal_percentile": null,
+      "score": "maximum VinDr YOLOv8s box confidence",
+      "collection_confidence": 0.01
+    },
+    "glint": {
+      "role": "coverage",
+      "cut": 0.9234799981117249,
+      "development_normal_percentile": 90,
+      "score": "maximum sigmoid sentence probability across the frozen 13-prompt bank",
+      "repo": "Deepnoid/GLINT-CXR",
+      "revision": "32e07d6db073f9a83449ad5518ae989739b52905",
+      "weight_sha256": "7accd30f33da4e7880dbf39876e076c04355c579bec0af07776f5ac344cef296",
+      "transformers": "4.56.1",
+      "provides_dense_maps": true,
+      "prompts": {
+        "Atelectasis": "There is atelectasis.",
+        "Calcification": "There is calcification.",
+        "Cardiomegaly": "There is cardiomegaly.",
+        "Consolidation": "There is consolidation.",
+        "Diffuse Nodule": "There are diffuse nodules.",
+        "Effusion": "There is pleural effusion.",
+        "Emphysema": "There is emphysema.",
+        "Fibrosis": "There is fibrosis.",
+        "Fracture": "There is a fracture.",
+        "Mass": "There is a mass.",
+        "Nodule": "There is a nodule.",
+        "Pleural Thickening": "There is pleural thickening.",
+        "Pneumothorax": "There is pneumothorax."
+      }
+    }
+  },
+  "excluded": {
+    "densenet": "Not needed by the selected development subset.",
+    "resnet": "Not needed by the selected development subset.",
+    "biovil": "Not needed by the selected development subset.",
+    "anomalyclip": "Not needed by the selected development subset.",
+    "qfae": "Zero marginal development coverage and abnormal/normal AUC 0.389."
+  },
+  "development": {
+    "run_id": "glint-dev120-v1",
+    "cohort_sha256": "f30c944255b59f064adee8a353e02e43e636be8ba0cd31409f2d6cb61bd18055",
+    "base_candidate_sha256": "7b0c3c07c249af7a3a6a75b65f80e31c5016830b59d768fe774e02192ca0628b",
+    "selection": "Development-only subset search containing GLINT. Every old detector retained its candidate-v1 cut; only GLINT's cut varied over its fixed 0.5 cut and development-normal percentiles. Selected the smallest-normal-flag full-coverage subset, then preferred fewer detectors. The previous 59/60 holdout was not used for scoring or threshold selection.",
+    "expected": {
+      "coverage_union": {"abnormal_flagged": 57, "abnormal_total": 60, "normal_flagged": 6, "normal_total": 60},
+      "union": {"abnormal_flagged": 60, "abnormal_total": 60, "normal_flagged": 8, "normal_total": 60},
+      "locations": {
+        "abnormal_images_with_boxes": 45,
+        "normal_images_with_boxes": 2,
+        "boxes": 158,
+        "abnormal_images_with_maps": 57,
+        "normal_images_with_maps": 6,
+        "abnormal_images_with_any_location": 60,
+        "normal_images_with_any_location": 8
+      }
+    }
+  },
+  "validation_policy": "Freeze this file before holdout-2 acquisition. Evaluate once on 60 new ChestX-Det test positives and 50 unused Shenzhen normals with these exact cuts. Do not use the first holdout for candidate tuning and do not change cuts or detectors using holdout-2 results.",
+  "scope": "Measured image-level candidate coverage with YOLO boxes and GLINT dense maps. This is not finding-level localization recall, diagnosis accuracy, or a guarantee for future images."
+}

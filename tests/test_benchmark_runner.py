@@ -152,15 +152,15 @@ def test_results_and_artifacts_survive_interruption(setup_case):
 
 def test_repeated_conditions_have_distinct_artifacts_and_no_overwrites(setup_case):
     case = setup_case
-    first = _run(case, condition="first")
+    first = _run(case, condition="baseline")
     with pytest.raises(FileExistsError, match="already exists"):
         _run(case)
     case.paths["results_path"] = case.paths["results_path"].with_name("second.jsonl")
-    second = _run(case, condition="second")
+    second = _run(case, condition="full_context")
     assert first["artifact_directory"] != second["artifact_directory"]
     assert case.calls[0][1] != case.calls[1][1]
     provenance = json.loads(Path(second["provenance_file"]).read_text())
-    assert provenance["condition"] == "second"
+    assert provenance["condition"] == "full_context"
     assert provenance["effective_settings_sha256"]
     assert provenance["source_sha256"]["report/prompts.py"]
 
@@ -177,3 +177,82 @@ def test_pdf_failure_preserves_completed_answer(setup_case, monkeypatch):
     record = _records(case)[0]
     assert record["status"] == "completed"
     assert record["pdf_error"]["message"] == "renderer unavailable"
+
+
+def test_resume_continues_only_unstarted_tasks_and_retains_failed_attempt(setup_case):
+    case = setup_case
+    case.write([case.question, {**case.question, "question_id": "q2"}, {**case.question, "question_id": "q3"}])
+    case.outcomes[:] = ["B", KeyboardInterrupt("interrupted")]
+    with pytest.raises(KeyboardInterrupt):
+        _run(case, condition="baseline")
+    summary = _run(case, condition="baseline", resume=True)
+    assert summary["state"] == "complete"
+    assert summary["tasks_attempted"] == 3
+    assert summary["tasks_failed"] == 1
+    assert summary["accuracy"] == pytest.approx(0.6667)
+    assert [study.metadata["question_id"] for study, _ in case.calls] == ["q1", "q2", "q3"]
+    assert [r["status"] for r in _records(case)] == ["completed", "interrupted", "completed"]
+
+
+@pytest.mark.parametrize("change", ["settings", "image", "selection"])
+def test_resume_rejects_changed_experiment_before_model_call(setup_case, change):
+    case = setup_case
+    _run(case)
+    kwargs = {}
+    if change == "settings":
+        case.settings.models.max_new_tokens += 1
+    elif change == "image":
+        (case.paths["figures_root"] / case.audit["image_path"]).write_bytes(b"changed")
+    else:
+        kwargs["limit"] = 1
+    with pytest.raises(ValueError, match="Resume rejected"):
+        _run(case, resume=True, **kwargs)
+    assert len(case.calls) == 1
+
+
+def test_resume_archives_partial_last_write_without_rerunning_completed_task(setup_case):
+    case = setup_case
+    _run(case)
+    with case.paths["results_path"].open("ab") as log:
+        log.write(b'{"question_id":')
+    summary = _run(case, resume=True)
+    assert summary["accuracy"] == 1
+    assert len(case.calls) == 1
+    assert len(_records(case)) == 1
+    assert len(list(case.paths["results_path"].parent.glob("results.jsonl.partial-*"))) == 1
+
+
+def test_resume_counts_started_unlogged_case_as_interrupted_without_retry(setup_case):
+    from xcortex.evaluation.checkpoints import task_run_id
+    case = setup_case
+    case.write([case.question, {**case.question, "question_id": "q2"}, {**case.question, "question_id": "q3"}])
+    case.outcomes[:] = ["B", KeyboardInterrupt("interrupted")]
+    with pytest.raises(KeyboardInterrupt):
+        _run(case)
+    provenance = json.loads(case.paths["results_path"].with_suffix(".provenance.json").read_text())
+    pending = Path(provenance["artifact_directory"]) / task_run_id(provenance["experiment_id"], 3, "q3")
+    pending.mkdir()
+    (pending / "result.json").write_text(json.dumps({"status": "running"}))
+    summary = _run(case, resume=True)
+    assert summary["tasks_attempted"] == 3
+    assert summary["tasks_failed"] == 2
+    assert len(case.calls) == 2
+    assert _records(case)[-1]["error_type"] == "InterruptedAttempt"
+
+
+def test_checkpoint_callback_runs_after_durable_case_record(setup_case):
+    case = setup_case
+    snapshots = []
+    def checkpoint():
+        snapshots.append(_records(case))
+    _run(case, on_checkpoint=checkpoint)
+    assert len(snapshots) == 1
+    assert snapshots[0][0]["status"] == "completed"
+
+
+def test_empty_selection_is_not_reported_as_successful_benchmark(setup_case):
+    case = setup_case
+    with pytest.raises(ValueError, match="No questions match"):
+        _run(case, question_id="missing-question")
+    assert case.calls == []
+    assert not case.paths["results_path"].exists()

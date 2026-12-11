@@ -1,0 +1,1439 @@
+{
+  "experiment": "chestxdet-dev20-screen-v1",
+  "dataset": "/benchmarks/chestxdet/d82eb07e66aae1423ba2502522bafaf10cdceb0d",
+  "split": "development_train",
+  "heldout_result": false,
+  "images": 20,
+  "known_positive_total": 39,
+  "empty_annotation_images": [
+    "48997.png",
+    "56676.png",
+    "68906.png",
+    "41480.png"
+  ],
+  "best_operating_points": "densenet121-res224-all:official_x0.5 | biovil_t:margin_0",
+  "best_result": {
+    "model_count": 2,
+    "known_positive_covered": 37,
+    "known_positive_total": 39,
+    "recall": 0.9487179487179487,
+    "target_met_on_development": false,
+    "degenerate_all_labels_on_every_image": false,
+    "mean_candidates_per_image": 10.05,
+    "unmatched_annotation_candidates": 164,
+    "all_label_images": 8,
+    "misses": [
+      {
+        "image_id": "61717.png",
+        "missed_labels": [
+          "Effusion"
+        ]
+      },
+      {
+        "image_id": "67563.png",
+        "missed_labels": [
+          "Consolidation"
+        ]
+      }
+    ],
+    "per_label": {
+      "Atelectasis": {
+        "positive": 2,
+        "covered": 2
+      },
+      "Calcification": {
+        "positive": 1,
+        "covered": 1
+      },
+      "Cardiomegaly": {
+        "positive": 1,
+        "covered": 1
+      },
+      "Consolidation": {
+        "positive": 10,
+        "covered": 9
+      },
+      "Diffuse Nodule": {
+        "positive": 1,
+        "covered": 1
+      },
+      "Effusion": {
+        "positive": 10,
+        "covered": 9
+      },
+      "Emphysema": {
+        "positive": 2,
+        "covered": 2
+      },
+      "Fibrosis": {
+        "positive": 3,
+        "covered": 3
+      },
+      "Fracture": {
+        "positive": 3,
+        "covered": 3
+      },
+      "Mass": {
+        "positive": 1,
+        "covered": 1
+      },
+      "Nodule": {
+        "positive": 3,
+        "covered": 3
+      },
+      "Pleural Thickening": {
+        "positive": 1,
+        "covered": 1
+      },
+      "Pneumothorax": {
+        "positive": 1,
+        "covered": 1
+      }
+    }
+  },
+  "individual": {
+    "densenet121-res224-all:official_x1": {
+      "known_positive_covered": 28,
+      "known_positive_total": 39,
+      "recall": 0.717948717948718,
+      "target_met_on_development": false,
+      "degenerate_all_labels_on_every_image": false,
+      "mean_candidates_per_image": 5.9,
+      "unmatched_annotation_candidates": 90,
+      "all_label_images": 0,
+      "misses": [
+        {
+          "image_id": "57926.png",
+          "missed_labels": [
+            "Cardiomegaly"
+          ]
+        },
+        {
+          "image_id": "61717.png",
+          "missed_labels": [
+            "Calcification",
+            "Effusion"
+          ]
+        },
+        {
+          "image_id": "69976.png",
+          "missed_labels": [
+            "Diffuse Nodule"
+          ]
+        },
+        {
+          "image_id": "67563.png",
+          "missed_labels": [
+            "Consolidation"
+          ]
+        },
+        {
+          "image_id": "60763.png",
+          "missed_labels": [
+            "Effusion",
+            "Fibrosis"
+          ]
+        },
+        {
+          "image_id": "45722.png",
+          "missed_labels": [
+            "Atelectasis"
+          ]
+        },
+        {
+          "image_id": "60904.png",
+          "missed_labels": [
+            "Fracture"
+          ]
+        },
+        {
+          "image_id": "69536.png",
+          "missed_labels": [
+            "Effusion"
+          ]
+        },
+        {
+          "image_id": "70945.png",
+          "missed_labels": [
+            "Consolidation"
+          ]
+        }
+      ],
+      "per_label": {
+        "Atelectasis": {
+          "positive": 2,
+          "covered": 1
+        },
+        "Calcification": {
+          "positive": 1,
+          "covered": 0
+        },
+        "Cardiomegaly": {
+          "positive": 1,
+          "covered": 0
+        },
+        "Consolidation": {
+          "positive": 10,
+          "covered": 8
+        },
+        "Diffuse Nodule": {
+          "positive": 1,
+          "covered": 0
+        },
+        "Effusion": {
+          "positive": 10,
+          "covered": 7
+        },
+        "Emphysema": {
+          "positive": 2,
+          "covered": 2
+        },
+        "Fibrosis": {
+          "positive": 3,
+          "covered": 2
+        },
+        "Fracture": {
+          "positive": 3,
+          "covered": 2
+        },
+        "Mass": {
+          "positive": 1,
+          "covered": 1
+        },
+        "Nodule": {
+          "positive": 3,
+          "covered": 3
+        },
+        "Pleural Thickening": {
+          "positive": 1,
+          "covered": 1
+        },
+        "Pneumothorax": {
+          "positive": 1,
+          "covered": 1
+        }
+      }
+    },
+    "densenet121-res224-all:official_x0.5": {
+      "known_positive_covered": 33,
+      "known_positive_total": 39,
+      "recall": 0.8461538461538461,
+      "target_met_on_development": false,
+      "degenerate_all_labels_on_every_image": false,
+      "mean_candidates_per_image": 7.85,
+      "unmatched_annotation_candidates": 124,
+      "all_label_images": 0,
+      "misses": [
+        {
+          "image_id": "57926.png",
+          "missed_labels": [
+            "Cardiomegaly"
+          ]
+        },
+        {
+          "image_id": "61717.png",
+          "missed_labels": [
+            "Calcification",
+            "Effusion"
+          ]
+        },
+        {
+          "image_id": "69976.png",
+          "missed_labels": [
+            "Diffuse Nodule"
+          ]
+        },
+        {
+          "image_id": "67563.png",
+          "missed_labels": [
+            "Consolidation"
+          ]
+        },
+        {
+          "image_id": "45722.png",
+          "missed_labels": [
+            "Atelectasis"
+          ]
+        }
+      ],
+      "per_label": {
+        "Atelectasis": {
+          "positive": 2,
+          "covered": 1
+        },
+        "Calcification": {
+          "positive": 1,
+          "covered": 0
+        },
+        "Cardiomegaly": {
+          "positive": 1,
+          "covered": 0
+        },
+        "Consolidation": {
+          "positive": 10,
+          "covered": 9
+        },
+        "Diffuse Nodule": {
+          "positive": 1,
+          "covered": 0
+        },
+        "Effusion": {
+          "positive": 10,
+          "covered": 9
+        },
+        "Emphysema": {
+          "positive": 2,
+          "covered": 2
+        },
+        "Fibrosis": {
+          "positive": 3,
+          "covered": 3
+        },
+        "Fracture": {
+          "positive": 3,
+          "covered": 3
+        },
+        "Mass": {
+          "positive": 1,
+          "covered": 1
+        },
+        "Nodule": {
+          "positive": 3,
+          "covered": 3
+        },
+        "Pleural Thickening": {
+          "positive": 1,
+          "covered": 1
+        },
+        "Pneumothorax": {
+          "positive": 1,
+          "covered": 1
+        }
+      }
+    },
+    "densenet121-res224-all:official_x0.25": {
+      "known_positive_covered": 35,
+      "known_positive_total": 39,
+      "recall": 0.8974358974358975,
+      "target_met_on_development": false,
+      "degenerate_all_labels_on_every_image": false,
+      "mean_candidates_per_image": 9.5,
+      "unmatched_annotation_candidates": 155,
+      "all_label_images": 0,
+      "misses": [
+        {
+          "image_id": "61717.png",
+          "missed_labels": [
+            "Calcification",
+            "Effusion"
+          ]
+        },
+        {
+          "image_id": "69976.png",
+          "missed_labels": [
+            "Diffuse Nodule"
+          ]
+        },
+        {
+          "image_id": "67563.png",
+          "missed_labels": [
+            "Consolidation"
+          ]
+        }
+      ],
+      "per_label": {
+        "Atelectasis": {
+          "positive": 2,
+          "covered": 2
+        },
+        "Calcification": {
+          "positive": 1,
+          "covered": 0
+        },
+        "Cardiomegaly": {
+          "positive": 1,
+          "covered": 1
+        },
+        "Consolidation": {
+          "positive": 10,
+          "covered": 9
+        },
+        "Diffuse Nodule": {
+          "positive": 1,
+          "covered": 0
+        },
+        "Effusion": {
+          "positive": 10,
+          "covered": 9
+        },
+        "Emphysema": {
+          "positive": 2,
+          "covered": 2
+        },
+        "Fibrosis": {
+          "positive": 3,
+          "covered": 3
+        },
+        "Fracture": {
+          "positive": 3,
+          "covered": 3
+        },
+        "Mass": {
+          "positive": 1,
+          "covered": 1
+        },
+        "Nodule": {
+          "positive": 3,
+          "covered": 3
+        },
+        "Pleural Thickening": {
+          "positive": 1,
+          "covered": 1
+        },
+        "Pneumothorax": {
+          "positive": 1,
+          "covered": 1
+        }
+      }
+    },
+    "resnet50-res512-all:official_x1": {
+      "known_positive_covered": 3,
+      "known_positive_total": 39,
+      "recall": 0.07692307692307693,
+      "target_met_on_development": false,
+      "degenerate_all_labels_on_every_image": false,
+      "mean_candidates_per_image": 0.35,
+      "unmatched_annotation_candidates": 4,
+      "all_label_images": 0,
+      "misses": [
+        {
+          "image_id": "46920.png",
+          "missed_labels": [
+            "Consolidation",
+            "Effusion",
+            "Emphysema",
+            "Fibrosis",
+            "Mass",
+            "Nodule",
+            "Pleural Thickening"
+          ]
+        },
+        {
+          "image_id": "57926.png",
+          "missed_labels": [
+            "Atelectasis",
+            "Cardiomegaly",
+            "Effusion",
+            "Fracture"
+          ]
+        },
+        {
+          "image_id": "61717.png",
+          "missed_labels": [
+            "Calcification",
+            "Effusion",
+            "Pneumothorax"
+          ]
+        },
+        {
+          "image_id": "69976.png",
+          "missed_labels": [
+            "Consolidation",
+            "Diffuse Nodule",
+            "Effusion"
+          ]
+        },
+        {
+          "image_id": "67563.png",
+          "missed_labels": [
+            "Consolidation"
+          ]
+        },
+        {
+          "image_id": "60763.png",
+          "missed_labels": [
+            "Consolidation",
+            "Effusion",
+            "Fibrosis"
+          ]
+        },
+        {
+          "image_id": "69385.png",
+          "missed_labels": [
+            "Consolidation",
+            "Nodule"
+          ]
+        },
+        {
+          "image_id": "39105.png",
+          "missed_labels": [
+            "Consolidation",
+            "Emphysema"
+          ]
+        },
+        {
+          "image_id": "59629.png",
+          "missed_labels": [
+            "Nodule"
+          ]
+        },
+        {
+          "image_id": "45722.png",
+          "missed_labels": [
+            "Atelectasis",
+            "Consolidation"
+          ]
+        },
+        {
+          "image_id": "46668.png",
+          "missed_labels": [
+            "Consolidation",
+            "Effusion"
+          ]
+        },
+        {
+          "image_id": "60904.png",
+          "missed_labels": [
+            "Fracture"
+          ]
+        },
+        {
+          "image_id": "41239.png",
+          "missed_labels": [
+            "Consolidation",
+            "Effusion",
+            "Fibrosis"
+          ]
+        },
+        {
+          "image_id": "69536.png",
+          "missed_labels": [
+            "Effusion"
+          ]
+        },
+        {
+          "image_id": "70945.png",
+          "missed_labels": [
+            "Consolidation"
+          ]
+        }
+      ],
+      "per_label": {
+        "Atelectasis": {
+          "positive": 2,
+          "covered": 0
+        },
+        "Calcification": {
+          "positive": 1,
+          "covered": 0
+        },
+        "Cardiomegaly": {
+          "positive": 1,
+          "covered": 0
+        },
+        "Consolidation": {
+          "positive": 10,
+          "covered": 0
+        },
+        "Diffuse Nodule": {
+          "positive": 1,
+          "covered": 0
+        },
+        "Effusion": {
+          "positive": 10,
+          "covered": 2
+        },
+        "Emphysema": {
+          "positive": 2,
+          "covered": 0
+        },
+        "Fibrosis": {
+          "positive": 3,
+          "covered": 0
+        },
+        "Fracture": {
+          "positive": 3,
+          "covered": 1
+        },
+        "Mass": {
+          "positive": 1,
+          "covered": 0
+        },
+        "Nodule": {
+          "positive": 3,
+          "covered": 0
+        },
+        "Pleural Thickening": {
+          "positive": 1,
+          "covered": 0
+        },
+        "Pneumothorax": {
+          "positive": 1,
+          "covered": 0
+        }
+      }
+    },
+    "resnet50-res512-all:official_x0.5": {
+      "known_positive_covered": 8,
+      "known_positive_total": 39,
+      "recall": 0.20512820512820512,
+      "target_met_on_development": false,
+      "degenerate_all_labels_on_every_image": false,
+      "mean_candidates_per_image": 0.9,
+      "unmatched_annotation_candidates": 10,
+      "all_label_images": 0,
+      "misses": [
+        {
+          "image_id": "46920.png",
+          "missed_labels": [
+            "Consolidation",
+            "Emphysema",
+            "Fibrosis",
+            "Nodule",
+            "Pleural Thickening"
+          ]
+        },
+        {
+          "image_id": "57926.png",
+          "missed_labels": [
+            "Cardiomegaly",
+            "Fracture"
+          ]
+        },
+        {
+          "image_id": "61717.png",
+          "missed_labels": [
+            "Calcification",
+            "Effusion",
+            "Pneumothorax"
+          ]
+        },
+        {
+          "image_id": "69976.png",
+          "missed_labels": [
+            "Consolidation",
+            "Diffuse Nodule",
+            "Effusion"
+          ]
+        },
+        {
+          "image_id": "67563.png",
+          "missed_labels": [
+            "Consolidation"
+          ]
+        },
+        {
+          "image_id": "60763.png",
+          "missed_labels": [
+            "Consolidation",
+            "Effusion",
+            "Fibrosis"
+          ]
+        },
+        {
+          "image_id": "69385.png",
+          "missed_labels": [
+            "Consolidation",
+            "Nodule"
+          ]
+        },
+        {
+          "image_id": "39105.png",
+          "missed_labels": [
+            "Consolidation",
+            "Emphysema"
+          ]
+        },
+        {
+          "image_id": "59629.png",
+          "missed_labels": [
+            "Nodule"
+          ]
+        },
+        {
+          "image_id": "45722.png",
+          "missed_labels": [
+            "Atelectasis",
+            "Consolidation"
+          ]
+        },
+        {
+          "image_id": "46668.png",
+          "missed_labels": [
+            "Consolidation",
+            "Effusion"
+          ]
+        },
+        {
+          "image_id": "60904.png",
+          "missed_labels": [
+            "Fracture"
+          ]
+        },
+        {
+          "image_id": "41239.png",
+          "missed_labels": [
+            "Consolidation",
+            "Fibrosis"
+          ]
+        },
+        {
+          "image_id": "69536.png",
+          "missed_labels": [
+            "Effusion"
+          ]
+        },
+        {
+          "image_id": "70945.png",
+          "missed_labels": [
+            "Consolidation"
+          ]
+        }
+      ],
+      "per_label": {
+        "Atelectasis": {
+          "positive": 2,
+          "covered": 1
+        },
+        "Calcification": {
+          "positive": 1,
+          "covered": 0
+        },
+        "Cardiomegaly": {
+          "positive": 1,
+          "covered": 0
+        },
+        "Consolidation": {
+          "positive": 10,
+          "covered": 0
+        },
+        "Diffuse Nodule": {
+          "positive": 1,
+          "covered": 0
+        },
+        "Effusion": {
+          "positive": 10,
+          "covered": 5
+        },
+        "Emphysema": {
+          "positive": 2,
+          "covered": 0
+        },
+        "Fibrosis": {
+          "positive": 3,
+          "covered": 0
+        },
+        "Fracture": {
+          "positive": 3,
+          "covered": 1
+        },
+        "Mass": {
+          "positive": 1,
+          "covered": 1
+        },
+        "Nodule": {
+          "positive": 3,
+          "covered": 0
+        },
+        "Pleural Thickening": {
+          "positive": 1,
+          "covered": 0
+        },
+        "Pneumothorax": {
+          "positive": 1,
+          "covered": 0
+        }
+      }
+    },
+    "resnet50-res512-all:official_x0.25": {
+      "known_positive_covered": 14,
+      "known_positive_total": 39,
+      "recall": 0.358974358974359,
+      "target_met_on_development": false,
+      "degenerate_all_labels_on_every_image": false,
+      "mean_candidates_per_image": 1.7,
+      "unmatched_annotation_candidates": 20,
+      "all_label_images": 0,
+      "misses": [
+        {
+          "image_id": "46920.png",
+          "missed_labels": [
+            "Consolidation",
+            "Emphysema",
+            "Fibrosis",
+            "Nodule",
+            "Pleural Thickening"
+          ]
+        },
+        {
+          "image_id": "57926.png",
+          "missed_labels": [
+            "Cardiomegaly",
+            "Fracture"
+          ]
+        },
+        {
+          "image_id": "61717.png",
+          "missed_labels": [
+            "Calcification",
+            "Effusion",
+            "Pneumothorax"
+          ]
+        },
+        {
+          "image_id": "69976.png",
+          "missed_labels": [
+            "Diffuse Nodule",
+            "Effusion"
+          ]
+        },
+        {
+          "image_id": "67563.png",
+          "missed_labels": [
+            "Consolidation"
+          ]
+        },
+        {
+          "image_id": "60763.png",
+          "missed_labels": [
+            "Consolidation",
+            "Fibrosis"
+          ]
+        },
+        {
+          "image_id": "69385.png",
+          "missed_labels": [
+            "Consolidation",
+            "Nodule"
+          ]
+        },
+        {
+          "image_id": "39105.png",
+          "missed_labels": [
+            "Emphysema"
+          ]
+        },
+        {
+          "image_id": "45722.png",
+          "missed_labels": [
+            "Atelectasis",
+            "Consolidation"
+          ]
+        },
+        {
+          "image_id": "46668.png",
+          "missed_labels": [
+            "Consolidation"
+          ]
+        },
+        {
+          "image_id": "60904.png",
+          "missed_labels": [
+            "Fracture"
+          ]
+        },
+        {
+          "image_id": "41239.png",
+          "missed_labels": [
+            "Consolidation",
+            "Fibrosis"
+          ]
+        },
+        {
+          "image_id": "70945.png",
+          "missed_labels": [
+            "Consolidation"
+          ]
+        }
+      ],
+      "per_label": {
+        "Atelectasis": {
+          "positive": 2,
+          "covered": 1
+        },
+        "Calcification": {
+          "positive": 1,
+          "covered": 0
+        },
+        "Cardiomegaly": {
+          "positive": 1,
+          "covered": 0
+        },
+        "Consolidation": {
+          "positive": 10,
+          "covered": 2
+        },
+        "Diffuse Nodule": {
+          "positive": 1,
+          "covered": 0
+        },
+        "Effusion": {
+          "positive": 10,
+          "covered": 8
+        },
+        "Emphysema": {
+          "positive": 2,
+          "covered": 0
+        },
+        "Fibrosis": {
+          "positive": 3,
+          "covered": 0
+        },
+        "Fracture": {
+          "positive": 3,
+          "covered": 1
+        },
+        "Mass": {
+          "positive": 1,
+          "covered": 1
+        },
+        "Nodule": {
+          "positive": 3,
+          "covered": 1
+        },
+        "Pleural Thickening": {
+          "positive": 1,
+          "covered": 0
+        },
+        "Pneumothorax": {
+          "positive": 1,
+          "covered": 0
+        }
+      }
+    },
+    "biovil_t:margin_0": {
+      "known_positive_covered": 29,
+      "known_positive_total": 39,
+      "recall": 0.7435897435897436,
+      "target_met_on_development": false,
+      "degenerate_all_labels_on_every_image": false,
+      "mean_candidates_per_image": 8.05,
+      "unmatched_annotation_candidates": 132,
+      "all_label_images": 6,
+      "misses": [
+        {
+          "image_id": "61717.png",
+          "missed_labels": [
+            "Effusion"
+          ]
+        },
+        {
+          "image_id": "67563.png",
+          "missed_labels": [
+            "Consolidation"
+          ]
+        },
+        {
+          "image_id": "60763.png",
+          "missed_labels": [
+            "Consolidation",
+            "Effusion",
+            "Fibrosis"
+          ]
+        },
+        {
+          "image_id": "69385.png",
+          "missed_labels": [
+            "Nodule"
+          ]
+        },
+        {
+          "image_id": "45722.png",
+          "missed_labels": [
+            "Consolidation"
+          ]
+        },
+        {
+          "image_id": "60904.png",
+          "missed_labels": [
+            "Fracture"
+          ]
+        },
+        {
+          "image_id": "69536.png",
+          "missed_labels": [
+            "Effusion"
+          ]
+        },
+        {
+          "image_id": "70945.png",
+          "missed_labels": [
+            "Consolidation"
+          ]
+        }
+      ],
+      "per_label": {
+        "Atelectasis": {
+          "positive": 2,
+          "covered": 2
+        },
+        "Calcification": {
+          "positive": 1,
+          "covered": 1
+        },
+        "Cardiomegaly": {
+          "positive": 1,
+          "covered": 1
+        },
+        "Consolidation": {
+          "positive": 10,
+          "covered": 6
+        },
+        "Diffuse Nodule": {
+          "positive": 1,
+          "covered": 1
+        },
+        "Effusion": {
+          "positive": 10,
+          "covered": 7
+        },
+        "Emphysema": {
+          "positive": 2,
+          "covered": 2
+        },
+        "Fibrosis": {
+          "positive": 3,
+          "covered": 2
+        },
+        "Fracture": {
+          "positive": 3,
+          "covered": 2
+        },
+        "Mass": {
+          "positive": 1,
+          "covered": 1
+        },
+        "Nodule": {
+          "positive": 3,
+          "covered": 2
+        },
+        "Pleural Thickening": {
+          "positive": 1,
+          "covered": 1
+        },
+        "Pneumothorax": {
+          "positive": 1,
+          "covered": 1
+        }
+      }
+    },
+    "biovil_t:margin_-0.025": {
+      "known_positive_covered": 32,
+      "known_positive_total": 39,
+      "recall": 0.8205128205128205,
+      "target_met_on_development": false,
+      "degenerate_all_labels_on_every_image": false,
+      "mean_candidates_per_image": 8.5,
+      "unmatched_annotation_candidates": 138,
+      "all_label_images": 6,
+      "misses": [
+        {
+          "image_id": "61717.png",
+          "missed_labels": [
+            "Effusion"
+          ]
+        },
+        {
+          "image_id": "67563.png",
+          "missed_labels": [
+            "Consolidation"
+          ]
+        },
+        {
+          "image_id": "60763.png",
+          "missed_labels": [
+            "Effusion",
+            "Fibrosis"
+          ]
+        },
+        {
+          "image_id": "60904.png",
+          "missed_labels": [
+            "Fracture"
+          ]
+        },
+        {
+          "image_id": "69536.png",
+          "missed_labels": [
+            "Effusion"
+          ]
+        },
+        {
+          "image_id": "70945.png",
+          "missed_labels": [
+            "Consolidation"
+          ]
+        }
+      ],
+      "per_label": {
+        "Atelectasis": {
+          "positive": 2,
+          "covered": 2
+        },
+        "Calcification": {
+          "positive": 1,
+          "covered": 1
+        },
+        "Cardiomegaly": {
+          "positive": 1,
+          "covered": 1
+        },
+        "Consolidation": {
+          "positive": 10,
+          "covered": 8
+        },
+        "Diffuse Nodule": {
+          "positive": 1,
+          "covered": 1
+        },
+        "Effusion": {
+          "positive": 10,
+          "covered": 7
+        },
+        "Emphysema": {
+          "positive": 2,
+          "covered": 2
+        },
+        "Fibrosis": {
+          "positive": 3,
+          "covered": 2
+        },
+        "Fracture": {
+          "positive": 3,
+          "covered": 2
+        },
+        "Mass": {
+          "positive": 1,
+          "covered": 1
+        },
+        "Nodule": {
+          "positive": 3,
+          "covered": 3
+        },
+        "Pleural Thickening": {
+          "positive": 1,
+          "covered": 1
+        },
+        "Pneumothorax": {
+          "positive": 1,
+          "covered": 1
+        }
+      }
+    },
+    "biovil_t:margin_-0.05": {
+      "known_positive_covered": 32,
+      "known_positive_total": 39,
+      "recall": 0.8205128205128205,
+      "target_met_on_development": false,
+      "degenerate_all_labels_on_every_image": false,
+      "mean_candidates_per_image": 9.0,
+      "unmatched_annotation_candidates": 148,
+      "all_label_images": 6,
+      "misses": [
+        {
+          "image_id": "61717.png",
+          "missed_labels": [
+            "Effusion"
+          ]
+        },
+        {
+          "image_id": "67563.png",
+          "missed_labels": [
+            "Consolidation"
+          ]
+        },
+        {
+          "image_id": "60763.png",
+          "missed_labels": [
+            "Effusion",
+            "Fibrosis"
+          ]
+        },
+        {
+          "image_id": "60904.png",
+          "missed_labels": [
+            "Fracture"
+          ]
+        },
+        {
+          "image_id": "69536.png",
+          "missed_labels": [
+            "Effusion"
+          ]
+        },
+        {
+          "image_id": "70945.png",
+          "missed_labels": [
+            "Consolidation"
+          ]
+        }
+      ],
+      "per_label": {
+        "Atelectasis": {
+          "positive": 2,
+          "covered": 2
+        },
+        "Calcification": {
+          "positive": 1,
+          "covered": 1
+        },
+        "Cardiomegaly": {
+          "positive": 1,
+          "covered": 1
+        },
+        "Consolidation": {
+          "positive": 10,
+          "covered": 8
+        },
+        "Diffuse Nodule": {
+          "positive": 1,
+          "covered": 1
+        },
+        "Effusion": {
+          "positive": 10,
+          "covered": 7
+        },
+        "Emphysema": {
+          "positive": 2,
+          "covered": 2
+        },
+        "Fibrosis": {
+          "positive": 3,
+          "covered": 2
+        },
+        "Fracture": {
+          "positive": 3,
+          "covered": 2
+        },
+        "Mass": {
+          "positive": 1,
+          "covered": 1
+        },
+        "Nodule": {
+          "positive": 3,
+          "covered": 3
+        },
+        "Pleural Thickening": {
+          "positive": 1,
+          "covered": 1
+        },
+        "Pneumothorax": {
+          "positive": 1,
+          "covered": 1
+        }
+      }
+    }
+  },
+  "hardware": {
+    "gpu": "NVIDIA L40S",
+    "torch": "2.6.0+cu124",
+    "cuda": "12.4",
+    "peak_allocated_bytes": 915790336
+  },
+  "elapsed_seconds": 13.100305234999999,
+  "medsiglip_role": "retrieval_only",
+  "reasoner_generations": 0,
+  "source_sha256": "ae1655d3f49adb4affe9c8b167bc7989b7a286f1bb4df18044fdf130ca1beb71",
+  "raw_result_sha256": "9813e2c6a4939415a5b80ad43060d922eb7f0515b96da887ed630ea6efb43584",
+  "raw_result_local": "temp/chestxdet-screen/screen.json",
+  "raw_result_remote": "xcortex-research-output:/detector-screen/chestxdet-dev20-screen-v1/screen.json",
+  "checkpoints": [
+    {
+      "path": "torchxrayvision/pc-nih-rsna-siim-vin-resnet50-test512-e400-state.pt",
+      "bytes": 94471272,
+      "sha256": "7724248ef6972be85a3e0d2fabe0a561634e11eb776d51b3999682c19fc596d9",
+      "source_url": "https://github.com/mlmed/torchxrayvision/releases/download/v1/pc-nih-rsna-siim-vin-resnet50-test512-e400-state.pt",
+      "publisher_sha256": null
+    },
+    {
+      "path": "biovil_t/biovil_t_image_model_proj_size_128.pt",
+      "bytes": 109745561,
+      "sha256": "b2399d73dc2a68b9f3a1950e864ae0ecd24093fb07aa459d7e65807ebdc0fb77",
+      "source_url": "https://huggingface.co/microsoft/BiomedVLP-BioViL-T/resolve/301f526e823b805d3fe712d0cf06a66f042789c5/biovil_t_image_model_proj_size_128.pt",
+      "publisher_sha256": "b2399d73dc2a68b9f3a1950e864ae0ecd24093fb07aa459d7e65807ebdc0fb77"
+    },
+    {
+      "path": "biovil_t/pytorch_model.bin",
+      "bytes": 440966107,
+      "sha256": "6d86a8d760eaa09c9a55d57cc6f6bb01b0cbccb8b827fc775a79f37a8fbda76c",
+      "source_url": "https://huggingface.co/microsoft/BiomedVLP-BioViL-T/resolve/301f526e823b805d3fe712d0cf06a66f042789c5/pytorch_model.bin",
+      "publisher_sha256": "6d86a8d760eaa09c9a55d57cc6f6bb01b0cbccb8b827fc775a79f37a8fbda76c"
+    },
+    {
+      "path": "biovil_t/config.json",
+      "bytes": 770,
+      "sha256": "e18c4d0656ad72395dd6f5e3827aa8b5c7bd9c9045318d10c3d130a84aadab8b",
+      "source_url": "https://huggingface.co/microsoft/BiomedVLP-BioViL-T/resolve/301f526e823b805d3fe712d0cf06a66f042789c5/config.json",
+      "publisher_sha256": null
+    },
+    {
+      "path": "biovil_t/special_tokens_map.json",
+      "bytes": 112,
+      "sha256": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+      "source_url": "https://huggingface.co/microsoft/BiomedVLP-BioViL-T/resolve/301f526e823b805d3fe712d0cf06a66f042789c5/special_tokens_map.json",
+      "publisher_sha256": null
+    },
+    {
+      "path": "biovil_t/tokenizer_config.json",
+      "bytes": 741,
+      "sha256": "971d7e13339bf707b96ed1b2196371a84bf66f6cafcc9ac55feadd44d3031fd9",
+      "source_url": "https://huggingface.co/microsoft/BiomedVLP-BioViL-T/resolve/301f526e823b805d3fe712d0cf06a66f042789c5/tokenizer_config.json",
+      "publisher_sha256": null
+    },
+    {
+      "path": "biovil_t/vocab.txt",
+      "bytes": 235402,
+      "sha256": "e025f479c3a7ce6e248971bfe1b409708db0439e9488d30e254f81f27f75d678",
+      "source_url": "https://huggingface.co/microsoft/BiomedVLP-BioViL-T/resolve/301f526e823b805d3fe712d0cf06a66f042789c5/vocab.txt",
+      "publisher_sha256": null
+    },
+    {
+      "path": "torchxrayvision/nih-pc-chex-mimic_ch-google-openi-kaggle-densenet121-d121-tw-lr001-rot45-tr15-sc15-seed0-best.pt",
+      "bytes": 28382008,
+      "sha256": "56524913dd16a906422e8d8b66a7a5c46be1d82eb7ac012d8103776f1aa68899"
+    }
+  ],
+  "development": [
+    {
+      "image_id": "46920.png",
+      "gold_labels": [
+        "Consolidation",
+        "Effusion",
+        "Emphysema",
+        "Fibrosis",
+        "Mass",
+        "Nodule",
+        "Pleural Thickening"
+      ]
+    },
+    {
+      "image_id": "57926.png",
+      "gold_labels": [
+        "Atelectasis",
+        "Cardiomegaly",
+        "Effusion",
+        "Fracture"
+      ]
+    },
+    {
+      "image_id": "61717.png",
+      "gold_labels": [
+        "Calcification",
+        "Effusion",
+        "Pneumothorax"
+      ]
+    },
+    {
+      "image_id": "69976.png",
+      "gold_labels": [
+        "Consolidation",
+        "Diffuse Nodule",
+        "Effusion"
+      ]
+    },
+    {
+      "image_id": "48997.png",
+      "gold_labels": []
+    },
+    {
+      "image_id": "56676.png",
+      "gold_labels": []
+    },
+    {
+      "image_id": "67563.png",
+      "gold_labels": [
+        "Consolidation"
+      ]
+    },
+    {
+      "image_id": "60763.png",
+      "gold_labels": [
+        "Consolidation",
+        "Effusion",
+        "Fibrosis",
+        "Fracture"
+      ]
+    },
+    {
+      "image_id": "69385.png",
+      "gold_labels": [
+        "Consolidation",
+        "Effusion",
+        "Nodule"
+      ]
+    },
+    {
+      "image_id": "39105.png",
+      "gold_labels": [
+        "Consolidation",
+        "Emphysema"
+      ]
+    },
+    {
+      "image_id": "59629.png",
+      "gold_labels": [
+        "Nodule"
+      ]
+    },
+    {
+      "image_id": "40810.png",
+      "gold_labels": [
+        "Effusion"
+      ]
+    },
+    {
+      "image_id": "45722.png",
+      "gold_labels": [
+        "Atelectasis",
+        "Consolidation"
+      ]
+    },
+    {
+      "image_id": "46668.png",
+      "gold_labels": [
+        "Consolidation",
+        "Effusion"
+      ]
+    },
+    {
+      "image_id": "60904.png",
+      "gold_labels": [
+        "Fracture"
+      ]
+    },
+    {
+      "image_id": "41239.png",
+      "gold_labels": [
+        "Consolidation",
+        "Effusion",
+        "Fibrosis"
+      ]
+    },
+    {
+      "image_id": "68906.png",
+      "gold_labels": []
+    },
+    {
+      "image_id": "69536.png",
+      "gold_labels": [
+        "Effusion"
+      ]
+    },
+    {
+      "image_id": "41480.png",
+      "gold_labels": []
+    },
+    {
+      "image_id": "70945.png",
+      "gold_labels": [
+        "Consolidation"
+      ]
+    }
+  ],
+  "limitations": [
+    "Development screening only",
+    "Unknown annotation exhaustiveness; unmatched is not clinical FP",
+    "NIH-derived data may overlap classifier training",
+    "All-label proposal degeneracy is exposed"
+  ]
+}

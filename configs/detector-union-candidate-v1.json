@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "union120-dev-candidate-v1",
+  "flag_rule": "score > cut",
+  "detectors": {
+    "yolo": {
+      "role": "location",
+      "cut": 0.25,
+      "development_normal_percentile": null,
+      "score": "maximum VinDr YOLOv8s box confidence",
+      "collection_confidence": 0.01
+    },
+    "densenet": {
+      "role": "coverage",
+      "cut": 5.150555849075317,
+      "development_normal_percentile": 90,
+      "score": "maximum TorchXRayVision DenseNet raw-score/publisher-threshold ratio"
+    },
+    "resnet": {
+      "role": "coverage",
+      "cut": 0.26039702594280234,
+      "development_normal_percentile": 85,
+      "score": "maximum TorchXRayVision ResNet raw-score/publisher-threshold ratio"
+    },
+    "biovil": {
+      "role": "coverage",
+      "cut": 0.24735982656478872,
+      "development_normal_percentile": 99,
+      "score": "maximum BioViL-T positive-minus-negative finding margin"
+    },
+    "anomalyclip": {
+      "role": "coverage",
+      "cut": 0.9733866482973099,
+      "development_normal_percentile": 95,
+      "score": "AnomalyCLIP image-level anomaly softmax score"
+    }
+  },
+  "excluded": {
+    "qfae": "Zero marginal development coverage in the selected union; abnormal/normal AUC 0.389 and always-on at its uncalibrated fixed cut."
+  },
+  "development": {
+    "run_id": "union120-v1",
+    "cohort_sha256": "f30c944255b59f064adee8a353e02e43e636be8ba0cd31409f2d6cb61bd18055",
+    "selection": "Exhaustive per-detector grid over fixed and normal-percentile cuts 99/95/90/85/80/75 on development data only. Minimized normal flags subject to 60/60 abnormal coverage. YOLO was then restored at its prior 0.25 cut to supply locations; QFAE was removed.",
+    "expected": {
+      "coverage_union": {"abnormal_flagged": 60, "abnormal_total": 60, "normal_flagged": 16, "normal_total": 60},
+      "union": {"abnormal_flagged": 60, "abnormal_total": 60, "normal_flagged": 17, "normal_total": 60},
+      "locations": {"abnormal_images_with_boxes": 45, "normal_images_with_boxes": 2, "boxes": 158}
+    }
+  },
+  "validation_policy": "Freeze this file before holdout acquisition. Evaluate once on disjoint images with these exact cuts. Do not search subsets, change cuts, or replace detectors using holdout results.",
+  "scope": "Measured image-level candidate coverage only. This is not finding-level localization recall, diagnosis accuracy, or a guarantee for future images."
+}

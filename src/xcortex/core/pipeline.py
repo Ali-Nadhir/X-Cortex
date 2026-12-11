@@ -68,9 +68,10 @@ class AnalysisPipeline:
                 artifacts.append(
                     Artifact(name=name, url=f"/a/{study.id}/{name}", kind=artifact_kind(name))
                 )
-            prefix = EVIDENCE_PREFIX.get(tool.name, tool.name.upper()[:3])
+            prefix = "TRI" if tool.name.startswith("triage_") else EVIDENCE_PREFIX.get(tool.name, tool.name.upper()[:3])
+            ordinal = 1 + sum(item.id.startswith(f"{prefix}-") for item in bundle.items)
             item = EvidenceItem(
-                id=f"{prefix}-1",
+                id=f"{prefix}-{ordinal}",
                 tool=tool.name,
                 summary=output.summary,
                 payload=output.payload,

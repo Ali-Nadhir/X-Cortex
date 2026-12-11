@@ -68,6 +68,9 @@ def _build_parser() -> argparse.ArgumentParser:
     run_p.add_argument("--case-id", default=None)
     run_p.add_argument("--question-id", default=None)
     run_p.add_argument("--no-pdf", action="store_true")
+    run_p.add_argument("--condition", choices=["baseline", "retrieval_only", "anomaly_only", "full_context"], default="full_context")
+    run_p.add_argument("--resume", action="store_true", help="continue unchanged experiment; never retry attempted tasks")
+    run_p.add_argument("--experiment-id")
 
     pdf_p = sub.add_parser("pdf", help="render clinical report PDF for a session")
     pdf_p.add_argument("session_id", help="session ID to render PDF for")
@@ -106,6 +109,9 @@ def main(argv=None) -> None:
                 case_id=args.case_id,
                 question_id=args.question_id,
                 export_pdf=not args.no_pdf,
+                condition=args.condition,
+                resume=args.resume,
+                experiment_id=args.experiment_id,
             )
         return
 

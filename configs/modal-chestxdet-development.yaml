@@ -1,0 +1,37 @@
+# Development-only reproduction of the best prespecified 20-image screen.
+# This is not a frozen held-out protocol or a 100%-recall detector group.
+app:
+  mode: models
+models:
+  reasoner: medgemma
+  medgemma_id: /xcortex/weights/hf/google__medgemma-1.5-4b-it
+  siglip_id: /xcortex/weights/hf/google__medsiglip-448
+  dtype: bfloat16
+  device: cuda
+  local_files_only: true
+  cpu_release_auxiliary_models: false
+  detector_backends: [chestxray, biovil]
+  detector_weights: densenet121-res224-all
+  detector_cache: /xcortex/weights/torchxrayvision
+  detector_threshold_multiplier: 0.5
+  biovil_checkpoint_dir: /xcortex/weights/biovil_t
+  biovil_margin_threshold: 0.0
+  segmentation_enabled: false
+  default_region: chest
+  max_new_tokens: 768
+  generation_timeout_seconds: 600
+rag:
+  enabled: true
+  collection: chestxdet_dev20_excluded_references
+  top_k: 5
+paths:
+  weights: /xcortex/weights
+  data: /xcortex/data
+  db: /xcortex/output/chestxdet/reference-index-dev20-excluded
+  artifacts: /xcortex/output/chestxdet/artifacts
+  state: /xcortex/output/chestxdet/state/sessions.json
+agent:
+  max_attempts: 1
+  request_timeout_seconds: 900
+  stream_idle_timeout_seconds: 600
+  max_concurrent_runs: 1

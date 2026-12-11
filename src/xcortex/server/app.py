@@ -359,10 +359,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 tested=bool(getattr(backend, "_tested", False)),
             )
         elif reasoner == "openai":
+            key_envs = [settings.api.api_key_env, *(endpoint.api_key_env for endpoint in settings.api.fallbacks)]
             components["openai"] = {
                 "configured": True,
                 "dependencies_installed": _dependencies_present("httpx"),
-                "installed": bool(os.environ.get(settings.api.api_key_env, "").strip()),
+                "installed": any(os.environ.get(name, "").strip() for name in key_envs),
                 "loaded": app.state.last_successful_analysis is not None,
                 "tested": app.state.last_successful_analysis is not None,
                 "vision_capability_tested": app.state.last_successful_analysis is not None,

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "glint-yolo-pooled-dev-candidate-v3",
+  "flag_rule": "score > cut",
+  "detectors": {
+    "yolo": {
+      "role": "location",
+      "cut": 0.031895239837467684,
+      "development_normal_percentile": 85,
+      "score": "maximum VinDr YOLOv8s box confidence",
+      "collection_confidence": 0.01,
+      "location_use": "Fallback only when GLINT is silent; at most the 3 highest-confidence boxes for display."
+    },
+    "glint": {
+      "role": "coverage",
+      "cut": 0.922021421790123,
+      "development_normal_percentile": 85,
+      "score": "maximum sigmoid sentence probability across the frozen 13-prompt bank",
+      "repo": "Deepnoid/GLINT-CXR",
+      "revision": "32e07d6db073f9a83449ad5518ae989739b52905",
+      "weight_sha256": "7accd30f33da4e7880dbf39876e076c04355c579bec0af07776f5ac344cef296",
+      "transformers": "4.56.1",
+      "provides_dense_maps": true,
+      "location_use": "Primary location: the top-scoring prompt's dense map, without its disease name or score.",
+      "prompts": {
+        "Atelectasis": "There is atelectasis.",
+        "Calcification": "There is calcification.",
+        "Cardiomegaly": "There is cardiomegaly.",
+        "Consolidation": "There is consolidation.",
+        "Diffuse Nodule": "There are diffuse nodules.",
+        "Effusion": "There is pleural effusion.",
+        "Emphysema": "There is emphysema.",
+        "Fibrosis": "There is fibrosis.",
+        "Fracture": "There is a fracture.",
+        "Mass": "There is a mass.",
+        "Nodule": "There is a nodule.",
+        "Pleural Thickening": "There is pleural thickening.",
+        "Pneumothorax": "There is pneumothorax."
+      }
+    }
+  },
+  "excluded": {
+    "densenet": "Not needed by the selected pooled-development subset.",
+    "resnet": "Not needed by the selected pooled-development subset.",
+    "biovil": "Not needed by the selected pooled-development subset.",
+    "anomalyclip": "Not needed by the selected pooled-development subset.",
+    "qfae": "Previously excluded for no useful development contribution."
+  },
+  "development": {
+    "run_id": "pooled-development-340-v1",
+    "cohort_sha256": "a8fed3d772f0b57b8d482e93c8c550163a70e3ddde5c7f8fc4751c04627000dd",
+    "cohorts": "The original 120-image development cohort plus inspected holdout-1 and holdout-2; all are development data for this candidate.",
+    "selection": "A common normal-percentile cut was fitted per detector on all 160 inspected normals. Every detector subset was compared at each percentile. The 85th-percentile YOLO+GLINT union was the smallest-normal-flag full-coverage subset, with fewer detectors preferred. No uninspected holdout-3 scores were used.",
+    "expected": {
+      "coverage_union": {"abnormal_flagged": 171, "abnormal_total": 180, "normal_flagged": 24, "normal_total": 160},
+      "union": {"abnormal_flagged": 180, "abnormal_total": 180, "normal_flagged": 41, "normal_total": 160},
+      "locations": {
+        "abnormal_images_with_boxes": 172,
+        "normal_images_with_boxes": 24,
+        "boxes": 4221,
+        "abnormal_images_with_maps": 171,
+        "normal_images_with_maps": 24,
+        "abnormal_images_with_any_location": 180,
+        "normal_images_with_any_location": 41
+      }
+    },
+    "raw_box_burden": "4221 low-threshold YOLO boxes; mean 21.54 and maximum 92 per image with boxes. These are not all intended for MedGemma display."
+  },
+  "location_display_policy": "If GLINT flags the image, show only its unnamed top-prompt dense map. If GLINT is silent and YOLO flags it, show at most the 3 highest-confidence unnamed YOLO boxes. This display filter does not change the image-level union flag.",
+  "validation_policy": "Freeze this file before holdout-3 acquisition. Evaluate once on 60 new ChestX-Det test positives and 50 unused Shenzhen normals with these exact cuts. Do not change cuts, detectors, prompts, or display policy using holdout-3 results.",
+  "scope": "Measured image-level candidate coverage with a separate location-display policy. This is not finding-level localization recall, diagnosis accuracy, or a guarantee for future images."
+}

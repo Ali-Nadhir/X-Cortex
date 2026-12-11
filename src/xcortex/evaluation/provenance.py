@@ -8,6 +8,8 @@ import json
 import os
 from pathlib import Path
 import tempfile
+import platform
+from importlib.metadata import PackageNotFoundError, version
 from typing import Any, TextIO
 
 from ..config import Settings
@@ -80,8 +82,15 @@ def experiment_provenance(settings: Settings, inputs: dict[str, Path], *, experi
         path.relative_to(index).as_posix(): {"sha256": sha256_file(path), "bytes": path.stat().st_size}
         for path in sorted(index.rglob("*")) if path.is_file()
     } if index.exists() else {}
+    packages = {}
+    for name in ("torch", "torchvision", "transformers", "langgraph", "pydantic", "chromadb", "lm-format-enforcer", "numpy"):
+        try:
+            packages[name] = version(name)
+        except PackageNotFoundError:
+            packages[name] = None
     return {
         "schema_version": 1,
+        "environment": {"python": platform.python_version(), "system": platform.system(), "packages": packages},
         "experiment_id": experiment_id,
         "condition": condition,
         "created_at": utc_now(),

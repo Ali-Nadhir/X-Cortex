@@ -1,0 +1,13 @@
+{
+  "benchmark": "chestagentbench",
+  "experiment_id": "cab-dev-full-v1",
+  "questions": "cohorts/cab-dev/questions.jsonl",
+  "answers": "private/cab-dev/answers.jsonl",
+  "audit": "cohorts/cab-dev/audit.jsonl",
+  "figures_root": "benchmarks/chestagentbench/raw",
+  "condition": "full_context",
+  "limit": 1,
+  "question_id": "7575_7575_8353800862306",
+  "resume": false,
+  "detector_backends": ["anomalyclip", "chestxray"]
+}

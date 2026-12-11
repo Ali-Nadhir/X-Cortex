@@ -1,0 +1,27 @@
+# Direct API-version pins from the verified local implementation.
+# Linux/CUDA image resolution/build remains to be tested in the research account.
+# This is not a transitive lock or a claim of GPU validation.
+torch==2.13.0
+torchvision==0.28.0
+transformers==5.15.1
+accelerate==1.14.0
+safetensors==0.8.0
+numpy==2.4.6
+scipy==1.17.1
+scikit-image==0.26.0
+chromadb==1.5.9
+pydantic==2.13.4
+langgraph==1.2.18
+huggingface-hub==1.28.0
+sentencepiece==0.2.2
+lm-format-enforcer==0.11.3
+torchxrayvision==1.5.7
+hi-ml-multimodal==0.2.2
+fastapi>=0.110,<1
+uvicorn>=0.29,<1
+PyYAML>=6,<7
+Pillow>=10,<13
+python-multipart>=0.0.9,<1
+httpx>=0.27,<1
+pydicom>=2.4,<4
+psutil>=5.9,<8

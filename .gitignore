@@ -47,6 +47,7 @@ secrets.local.*
 /data/
 /weights/
 /scratch/
+/temp/
 /reports/
 /artifacts/
 /outputs/

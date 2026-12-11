@@ -27,11 +27,18 @@ class ModelSettings:
     sam2_checkpoint: str = "data/models/sam2.1_hiera_large.pt"
     sam2_points_per_side: int = 32
     sam2_points_per_batch: int = 64
-    triage_backend: str = "zeroshot"
+    triage_backend: str = "anomalyclip"
+    # Empty preserves the single legacy detector; an experiment may freeze a group.
+    detector_backends: list[str] = field(default_factory=list)
     triage_checkpoint: str = "data/models/mobilenetv3_mura.pth"
     triage_threshold: float = 0.33
     detector_weights: str = "densenet121-res224-all"
     detector_cache: str = "weights/torchxrayvision"
+    # None retains the legacy global cutoff; a development profile may use
+    # the published per-class operating points with an explicit multiplier.
+    detector_threshold_multiplier: float | None = None
+    biovil_checkpoint_dir: str = "weights/biovil_t"
+    biovil_margin_threshold: float = 0.0
     anomalyclip_checkpoint: str = "weights/anomalyclip/epoch_15.pth"
     anomalyclip_backbone: str = "weights/anomalyclip/ViT-L-14-336px.pt"
     anomalyclip_image_size: int = 518
@@ -51,12 +58,21 @@ class ModelSettings:
 
 
 @dataclass
+class ApiEndpoint:
+    base_url: str
+    api_key_env: str
+    api_model: str
+    timeout_seconds: float = 180.0
+
+
+@dataclass
 class ApiSettings:
     base_url: str = "https://api.deepseek.com"
     api_key_env: str = "DEEPSEEK_API_KEY"
     api_model: str = "deepseek-chat"
     vision_enabled: bool = False
     timeout_seconds: float = 180.0
+    fallbacks: list[ApiEndpoint] = field(default_factory=list)
 
 
 @dataclass

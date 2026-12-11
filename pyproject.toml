@@ -35,12 +35,14 @@ models = [
     "safetensors>=0.8",
     "huggingface-hub>=0.34",
     "torchxrayvision>=1.3,<2",
+    "hi-ml-multimodal==0.2.2",
     "scikit-image>=0.22",
     "scipy>=1.10",
     "chromadb>=0.5",
     "sam-2 @ git+https://github.com/facebookresearch/sam2.git",
 ]
 desktop = ["pywebview>=5.0"]
+cloud = ["modal==1.6.3"]
 dev = ["pytest>=8.0", "pyright>=1.1.414,<2"]
 
 [project.scripts]

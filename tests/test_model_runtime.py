@@ -432,3 +432,34 @@ def test_provider_cancellation_after_first_delta_stops_remaining_output(monkeypa
         backend.generate([{"role": "user", "content": "test"}], on_token=on_token)
     assert tokens == ["first"]
     assert not backend._tested
+
+
+@pytest.mark.parametrize("failure", ["timeout", 429, 503])
+def test_api_backend_falls_back_before_answer_and_preserves_schema(monkeypatch, failure):
+    from xcortex.config import ApiEndpoint
+
+    settings = Settings()
+    settings.api.base_url = "https://router.example/v1"
+    settings.api.api_key_env = "TEST_ROUTER_KEY"
+    settings.api.api_model = "auto:vision"
+    settings.api.fallbacks = [ApiEndpoint("https://direct.example/v1", "TEST_DIRECT_KEY", "vision-model")]
+    monkeypatch.setenv("TEST_ROUTER_KEY", "router")
+    monkeypatch.setenv("TEST_DIRECT_KEY", "direct")
+    requests = []
+    client = httpx.Client
+
+    def handle(request):
+        requests.append(request)
+        if request.url.host == "router.example":
+            if failure == "timeout":
+                raise httpx.ReadTimeout("test timeout", request=request)
+            return httpx.Response(failure)
+        return httpx.Response(200, content=b'data: {"choices":[{"delta":{"content":"report"}}]}\n')
+
+    monkeypatch.setattr(httpx, "Client", lambda **kwargs: client(transport=httpx.MockTransport(handle), **kwargs))
+    schema = {"type": "object"}
+    assert OpenAICompatBackend(settings).generate([], response_schema=schema) == "report"
+    assert [request.headers["Authorization"] for request in requests] == ["Bearer router", "Bearer direct"]
+    payloads = [json.loads(request.content) for request in requests]
+    assert [body["model"] for body in payloads] == ["auto:vision", "vision-model"]
+    assert all(body["response_format"]["json_schema"]["schema"] == schema for body in payloads)

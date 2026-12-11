@@ -1,0 +1,38 @@
+# GPU development profile; cohort and detector ensemble are frozen separately.
+app:
+  mode: models
+models:
+  reasoner: medgemma
+  medgemma_id: google/medgemma-1.5-4b-it
+  siglip_id: google/medsiglip-448
+  dtype: bfloat16
+  device: cuda
+  cpu_quantization: none
+  cpu_release_auxiliary_models: false
+  max_new_tokens: 768
+  structured_reports: true
+  generation_timeout_seconds: 600
+  local_files_only: true
+  triage_backend: anomalyclip
+  segmentation_enabled: false
+  default_region: chest
+  anomalyclip_checkpoint: /xcortex/weights/anomalyclip/epoch_15.pth
+  anomalyclip_backbone: /xcortex/weights/anomalyclip/ViT-L-14-336px.pt
+  detector_cache: /xcortex/weights/torchxrayvision
+rag:
+  enabled: true
+  collection: chestagentbench_references
+  top_k: 5
+  attach_reference_images: true
+  max_reference_images: 5
+paths:
+  weights: /xcortex/weights
+  data: /xcortex/data
+  db: /xcortex/output/reference-index
+  artifacts: /xcortex/output/artifacts
+  state: /xcortex/output/state/sessions.json
+agent:
+  max_attempts: 1
+  request_timeout_seconds: 900
+  stream_idle_timeout_seconds: 600
+  max_concurrent_runs: 1
