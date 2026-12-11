@@ -8,7 +8,8 @@ import modal
 from infra.modal_research import CONFIG, MOUNTS, data, image, weights
 
 app = modal.App("xcortex-web-preview", image=image, include_source=False)
-preview_path = Path("/xcortex/web-preview")
+# Plain string, not a WindowsPath: this module is serialized to Linux containers.
+preview_path = "/xcortex/web-preview"
 preview_state = modal.Volume.from_name("xcortex-web-preview-state", create_if_missing=False)
 
 
@@ -35,12 +36,13 @@ def serve():
     from xcortex.server.app import create_app
 
     settings = cloud_settings(CONFIG)
+    preview_root = Path(preview_path)
     # Chroma may write to its index. Keep the preview copy and cases separate from research.
-    settings.paths.db = str(preview_path / "reference-index")
+    settings.paths.db = str(preview_root / "reference-index")
     if not (Path(settings.paths.db) / "chroma.sqlite3").is_file():
         raise RuntimeError("The preview volume is missing its copy of the reference index")
-    settings.paths.artifacts = str(preview_path / "artifacts")
-    settings.paths.state = str(preview_path / "sessions.json")
+    settings.paths.artifacts = str(preview_root / "artifacts")
+    settings.paths.state = str(preview_root / "sessions.json")
 
     router_url = os.getenv("XCORTEX_ROUTER_URL", "").strip()
     if router_url or os.getenv("NVIDIA_API_KEY") or os.getenv("GEMINI_API_KEY"):

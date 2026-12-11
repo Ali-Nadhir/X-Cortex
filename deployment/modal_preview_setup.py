@@ -8,7 +8,9 @@ from infra.modal_research import CONFIG, image, weights
 
 app = modal.App("xcortex-web-preview-setup", image=image, include_source=False)
 preview_state = modal.Volume.from_name("xcortex-web-preview-state", create_if_missing=True)
-preview_path = Path("/xcortex/web-preview")
+# Keep the mount point as a plain string: a WindowsPath here would be pickled
+# into the Linux container when the function is serialized.
+PREVIEW_ROOT = "/xcortex/web-preview"
 
 
 @app.function(
@@ -20,7 +22,7 @@ preview_path = Path("/xcortex/web-preview")
     max_containers=1,
     volumes={
         "/xcortex/weights": weights.with_mount_options(read_only=True),
-        str(preview_path): preview_state,
+        PREVIEW_ROOT: preview_state,
     },
 )
 def build_index(manifest: str = "reference_manifest.csv", image_root: str = "images") -> dict:
@@ -29,6 +31,7 @@ def build_index(manifest: str = "reference_manifest.csv", image_root: str = "ima
     from xcortex.cloud.runtime import cloud_settings
     from xcortex.rag.indexer import run_indexing
 
+    preview_path = Path(PREVIEW_ROOT)
     assert torch.cuda.is_available(), "GPU required for reference encoding"
     settings = cloud_settings(CONFIG)
     settings.paths.db = str(preview_path / "reference-index")
@@ -49,8 +52,9 @@ def build_index(manifest: str = "reference_manifest.csv", image_root: str = "ima
     }
 
 
-@app.function(volumes={str(preview_path): preview_state}, timeout=300)
+@app.function(volumes={PREVIEW_ROOT: preview_state}, timeout=300)
 def check() -> dict:
+    preview_path = Path(PREVIEW_ROOT)
     root = preview_path / "reference-index"
     return {
         "files": [str(p.relative_to(preview_path)) for p in sorted(preview_path.rglob("*")) if p.is_file()][:30],
