@@ -41,10 +41,13 @@ resulting files.
 modal deploy deployment/modal_preview.py
 ```
 
-The app is defined with `modal.asgi_app(requires_proxy_auth=True)`, so the URL expects a Modal
-proxy auth token. Set `requires_proxy_auth=False` in `deployment/modal_preview.py` before
-deploying if the preview should be reachable without a token, for example for a public portfolio
-link. The preview scales down after 30 seconds of inactivity and runs at most one container.
+The deployed preview is public (`modal.asgi_app(requires_proxy_auth=False)`) so it can be shared
+as a portfolio link. Set `requires_proxy_auth=True` in `deployment/modal_preview.py` and redeploy
+to restrict it to a Modal proxy auth token. The preview scales down after 30 seconds of inactivity
+and runs at most one container.
+
+Current deployment:
+`https://ali-nadhir1999-xcortex-research--xcortex-web-preview-serve.us-east.modal.run`
 
 ## Reasoner selection
 

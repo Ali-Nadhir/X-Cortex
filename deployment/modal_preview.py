@@ -29,7 +29,9 @@ preview_state = modal.Volume.from_name("xcortex-web-preview-state", create_if_mi
     secrets=[modal.Secret.from_name("xcortex-web-preview")],
 )
 @modal.concurrent(max_inputs=4)
-@modal.asgi_app(requires_proxy_auth=True)
+# Public demo link. Set requires_proxy_auth=True to restrict it to a Modal
+# proxy auth token instead.
+@modal.asgi_app(requires_proxy_auth=False)
 def serve():
     from xcortex.cloud.runtime import cloud_settings
     from xcortex.config import ApiEndpoint, ApiSettings
@@ -43,6 +45,10 @@ def serve():
         raise RuntimeError("The preview volume is missing its copy of the reference index")
     settings.paths.artifacts = str(preview_root / "artifacts")
     settings.paths.state = str(preview_root / "sessions.json")
+    # The research data volume is read-only; uploads must land on the writable
+    # preview volume instead.
+    settings.paths.data = str(preview_root / "data")
+    (preview_root / "data").mkdir(parents=True, exist_ok=True)
 
     router_url = os.getenv("XCORTEX_ROUTER_URL", "").strip()
     if router_url or os.getenv("NVIDIA_API_KEY") or os.getenv("GEMINI_API_KEY"):
