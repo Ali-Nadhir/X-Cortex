@@ -19,10 +19,9 @@ dist/
 # JavaScript dependencies and generated web/runtime state
 node_modules/
 .next/
+.vercel/
 .vinext/
 .wrangler/
-.sites-runtime/
-.sites-checkout*/
 coverage/
 *.tsbuildinfo
 next-env.d.ts
@@ -34,6 +33,8 @@ yarn-error.log*
 # Credentials and machine-specific environment
 .env
 .env.*
+*.env
+.local/
 !.env.example
 !.env.sample
 .dev.vars*
@@ -66,8 +67,10 @@ secrets.local.*
 *.zip
 /*.pdf
 
-# Local research notes and AI handoffs; source and public documentation stay versioned
+# Local working notes
 /*_2026-*.md
+/docs/research/*_HANDOFF.md
+/docs/research/DATASET_RESEARCH_BRIEF.md
 /MASTER_BACKEND_PROMPT.md
 /BACKEND_STATUS.md
 /architecture.md

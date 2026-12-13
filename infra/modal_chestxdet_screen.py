@@ -13,7 +13,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "temp" / "chestxdet-screen"
-CLIENT_PYTHON = r"D:\software\cond\envs\qwen\python.exe"
+CLIENT_PYTHON = sys.executable
 DATASET = "/benchmarks/chestxdet/d82eb07e66aae1423ba2502522bafaf10cdceb0d"
 LABELS = ("Atelectasis", "Calcification", "Cardiomegaly", "Consolidation", "Diffuse Nodule", "Effusion",
           "Emphysema", "Fibrosis", "Fracture", "Mass", "Nodule", "Pleural Thickening", "Pneumothorax")

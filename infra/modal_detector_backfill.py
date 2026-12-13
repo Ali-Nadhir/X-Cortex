@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-CLIENT = r"D:\software\cond\envs\qwen\python.exe"
+CLIENT = sys.executable
 OLD_DETECTORS = {"yolo", "densenet", "resnet", "biovil", "anomalyclip", "qfae"}
 
 

@@ -13,7 +13,7 @@ import sys
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-CLIENT = r"D:\software\cond\envs\qwen\python.exe"
+CLIENT = sys.executable
 WEIGHTS = "xcortex-research-weights"
 
 # Publisher revision and byte count are pinned along with every file digest.

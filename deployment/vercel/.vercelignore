@@ -1,0 +1,4 @@
+.env*
+.vercel/
+lib/*.test.mjs
+README.md

@@ -13,7 +13,7 @@ artifacts and sessions, so research data is never modified.
 
   ```bash
   export MODAL_CONFIG_PATH=/path/to/experimental_modal.toml
-  export MODAL_PROFILE=action-experiment
+  export MODAL_PROFILE=your-research-profile
   export MODAL_ENVIRONMENT=xcortex-research
   ```
 
@@ -41,12 +41,9 @@ resulting files.
 modal deploy deployment/modal_preview.py
 ```
 
-The preview is the private FastAPI backend for the Vercel application in `deployment/vercel`.
-It uses `modal.asgi_app(requires_proxy_auth=True)`; the Vercel function authenticates with
-`XCORTEX_MODAL_URL`, `XCORTEX_MODAL_PROXY_KEY`, and `XCORTEX_MODAL_PROXY_SECRET`. See
-[vercel/README.md](vercel/README.md) for the proxy side. Set `requires_proxy_auth=False` only if
-you deliberately want a direct public link instead. The preview scales down after 30 seconds of
-inactivity and runs at most one container.
+The FastAPI preview uses Modal proxy authentication because it has a shared case store.
+It scales down after 30 seconds of inactivity and runs at most one container.
+The [public web workspace](vercel/README.md) runs separately.
 
 ## Reasoner selection
 

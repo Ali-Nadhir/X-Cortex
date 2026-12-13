@@ -22,7 +22,7 @@ DENSE = "densenet121-res224-all"
 BIOVIL = "biovil_t"
 DENSE_MULTIPLIER = 0.0625
 BIOVIL_MARGIN = 0.0
-CLIENT_PYTHON = r"D:\software\cond\envs\qwen\python.exe"
+CLIENT_PYTHON = sys.executable
 
 
 def digest_json(value) -> str:

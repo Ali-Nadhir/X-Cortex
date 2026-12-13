@@ -32,7 +32,7 @@ The pilot shows a recall benefit on this development cohort alongside a substant
 
 The final worker ran for **111.3 seconds** on one NVIDIA L40S in BF16, including model loading, smoke and checkpointing. It reused cached detector scores and loaded MedGemma once. It issued 18 generation calls with one to four independent rows per call, totaling 81.0 seconds in generation. Peak Torch allocation was 9.79 GiB. The reported worker time excludes Modal scheduling and image build.
 
-Run ID `dev20-20261117T220350269258Z` · [Modal run](https://modal.com/apps/ali-nadhir1999/xcortex-research/ap-LN4XugrjIUmtN5utotk0Ku).
+Run ID `dev20-20261117T220350269258Z`.
 
 - Local report at `temp/chestxdet-pilot/dev20-20261117T220350269258Z/report.json`.
 - Volume report at `xcortex-research-output:/chestxdet-pilot/dev20-20261117T220350269258Z/report.json`.

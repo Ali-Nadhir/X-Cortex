@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from xcortex.cloud.account import child_environment, require_account_environment, verify_workspace
 
 WORK = ROOT / "temp" / "chestxdet-modal"
-PYTHON = Path(r"D:\software\cond\envs\qwen\python.exe")
+PYTHON = Path(sys.executable)
 REVISION = "d82eb07e66aae1423ba2502522bafaf10cdceb0d"
 DATA = "xcortex-research-data"
 OUTPUT = "xcortex-research-output"

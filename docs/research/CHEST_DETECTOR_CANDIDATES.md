@@ -96,7 +96,7 @@ No finite list of public models establishes universal disease coverage. Add a sp
 
 False positives are intentionally tolerated at proposal generation, but proposal burden still matters. Unlimited low-threshold labels or whole-image boxes can make an apparent recall target trivial and overwhelm the reasoner. Report candidates per image, covered findings, false/unmatched proposals where labels are exhaustive, and the full-system precision/recall or clinical-QA outcome. Any cap, NMS, merging or top-score filtering changes candidate recall and must be frozen and evaluated as part of the proposal stage.
 
-## Implementation handoff
+## Detector adapter requirements
 
 Existing adapters: `src/xcortex/tools/anomalyclip.py` and `src/xcortex/tools/chestxray.py`. The DenseNet adapter now honors the configured device and supports independent cached collection, but its architecture and preprocessing remain DenseNet at 224 resolution. Changing its weight string does not implement ResNet512. New adapters must honor actual device, architecture, input transformation, verified local checkpoint path and labels. Native GPU validation is pending. The inventory ID `xrv_densenet_all` maps to the integrated runtime backend name `chestxray`; preserve that mapping in reviewed coverage specifications and final request configuration.
 

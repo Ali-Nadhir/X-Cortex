@@ -44,4 +44,4 @@ Full [VinDr-CXR](https://physionet.org/content/vindr-cxr/1.0.0/) requires Physio
 
 Recent branding is insufficient: [WHO-CXRBench's official preview](https://github.com/LyxDLiI/WHO-CXRBench) contains no source images or image paths and says the controlled-access release is being prepared. REVEAL-CXR's executable image-download access remains unverified. No new 2025-2026 benchmark was verified here to simultaneously satisfy ungated images, established diagnostic VLM comparisons and broad detector compatibility.
 
-Later on 17 November the user adopted ChestX-Det as the first experiment. Direct Modal acquisition and independent file/receipt verification are complete; see [the storage record](CHESTXDET_STORAGE.md). Detector overlap review, dataset/output adapters, development/evaluation/reference partitioning and inference remain pending. ChestAgentBench is retained for a later adapted task.
+ChestX-Det was selected for the first [detector experiments](CHESTXDET_DETECTOR_SCREEN.md). See the [acquisition record](CHESTXDET_STORAGE.md) for the dataset revision and verification procedure.

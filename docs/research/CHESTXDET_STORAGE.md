@@ -1,6 +1,6 @@
 # ChestX-Det: verified Modal acquisition
 
-Completed **17 November 2026** in research workspace `ali-nadhir1999`, environment `xcortex-research`. Official image archives were downloaded and extracted inside bounded CPU functions. Image payloads stayed on Modal; local files contain code, small metadata/index reads and verification records. No GPU or medical-model inference was used.
+Completed **17 November 2026**. Official image archives were downloaded and extracted inside bounded CPU functions. Image payloads stayed on Modal; local files contain code, small metadata/index reads and verification records. No GPU or medical-model inference was used.
 
 ## Stored assets
 

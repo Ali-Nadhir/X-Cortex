@@ -16,7 +16,7 @@ import time
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-CLIENT = r"D:\software\cond\envs\qwen\python.exe"
+CLIENT = sys.executable
 COHORT_PATH = Path("benchmarks/montgomery-cxr/binary50-v1")
 VOLUME = "xcortex-research-data"
 SOURCE = ("https://data.lhncbc.nlm.nih.gov/public/Tuberculosis-Chest-X-ray-Datasets/"

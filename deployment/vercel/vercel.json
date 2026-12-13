@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "outputDirectory": "public",
+  "functions": {
+    "api/backend.mjs": { "maxDuration": 240, "supportsCancellation": true }
+  },
+  "rewrites": [
+    { "source": "/xcortex", "destination": "/index.html" },
+    { "source": "/api/:operation(config|analyze|ask)", "destination": "/api/backend?operation=:operation" }
+  ]
+}

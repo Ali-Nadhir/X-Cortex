@@ -47,6 +47,7 @@ async function connect() {
     await refreshSessions();
   } catch (e) {
     state.cfg = null;
+    $(".appbar-status").hidden = false;
     $("#sysStatus").textContent = "SERVER UNAVAILABLE";
     $("#sysLed").className = "led alert";
     $("#modelInfo").innerHTML = '<button class="menu-row" id="reconnect"><span>Server unavailable</span><small>Retry connection</small></button>';
@@ -252,7 +253,9 @@ function setBusy(busy) {
   for (const id of ["sendBtn", "attachBtn", "newAnalysis", "homeBtn", "attachmentRemove", "fileInput"]) $("#" + id).disabled = busy;
   $("#thread").setAttribute("aria-busy", String(busy));
   $("#sysLed").className = "led " + (busy ? "run" : state.error ? "alert" : "ok");
-  $("#sysStatus").textContent = !state.cfg ? "SERVER UNAVAILABLE" : busy ? "ANALYZING CASE" : state.error ? "ATTENTION NEEDED" : state.current ? "CASE READY" : "READY FOR STUDY";
+  const status = !state.cfg ? "SERVER UNAVAILABLE" : busy ? "ANALYZING CASE" : state.error ? "ATTENTION NEEDED" : state.current ? "CASE READY" : "";
+  $("#sysStatus").textContent = status;
+  $(".appbar-status").hidden = !status;
 }
 async function streamSSE(res, block, sessionId) {
   if (!res.body) throw new Error("Streaming is unavailable.");

@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-CLIENT = r"D:\software\cond\envs\qwen\python.exe"
+CLIENT = sys.executable
 SPEC_PATH = ROOT / "configs" / "detector-union-candidate-v3.json"
 
 

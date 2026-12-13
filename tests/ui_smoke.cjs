@@ -14,12 +14,17 @@ const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   const check = name => console.log('PASS ' + name);
+  const checkIdleHeader = async () => {
+    await page.locator('#modeBadge').filter({hasText:'SIMULATION MODE'}).waitFor({state:'attached'});
+    await page.locator('.appbar-status').waitFor({state:'hidden'});
+    assert.equal(await page.locator('#sysStatus').textContent(), '');
+  };
   const snap = async name => { if (output) { fs.mkdirSync(output, {recursive: true}); await page.screenshot({path:path.join(output, name+'.png'), fullPage:true}); } };
   try {
     const config = await (await context.request.get(baseURL + '/api/config')).json();
     assert.equal(config.mode, 'mock', 'Run browser checks only against an isolated mock server.');
     await page.goto(baseURL);
-    await page.getByText('READY FOR STUDY', {exact:true}).waitFor();
+    await checkIdleHeader();
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.locator('#attachmentChip').isVisible(), false);
     assert.deepEqual(await page.locator('.welcome-bubble').boundingBox(), {x:542,y:292,width:814,height:382});
@@ -38,7 +43,7 @@ const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
     await page.locator('#densityToggle').click();
     assert(await page.locator('body').evaluate(el => el.classList.contains('compact')));
     await page.reload();
-    await page.getByText('READY FOR STUDY', {exact:true}).waitFor();
+    await checkIdleHeader();
     assert(await page.locator('body').evaluate(el => el.classList.contains('compact')));
     await page.getByRole('button',{name:'Settings',exact:true}).click();
     await page.locator('#densityToggle').click();
@@ -56,7 +61,8 @@ const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
     await page.getByRole('button',{name:'START ANALYSIS',exact:true}).click();
     await page.locator('.report').waitFor({timeout:30000});
     await page.getByText('CASE READY',{exact:true}).waitFor();
-    assert.equal(await page.locator('.tool-card.complete').count(),3);
+    const completed = await page.locator('.tool-card.complete').evaluateAll(cards => cards.map(card => card.dataset.tool));
+    assert.deepEqual(completed, config.tools.map(tool => tool.id));
     const sessions = await (await context.request.get(baseURL+'/api/sessions')).json();
     const session = sessions.sessions.find(s => s.title === 'ui-wrist.png');
     const record = await (await context.request.get(baseURL+'/api/sessions/'+session.id)).json();
@@ -66,11 +72,15 @@ const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
     check('radiograph and JSON upload, real mock API stream, evidence and report');
 
     const overlay = page.locator('.viewer-overlay');
-    await page.locator('.switch').uncheck();
-    await page.locator('.ov-range').fill('80');
-    assert.equal(await overlay.evaluate(el => el.style.opacity),'0');
-    await page.locator('.switch').check();
-    assert.equal(await overlay.evaluate(el => el.style.opacity),'0.8');
+    if (completed.includes('segmentation')) {
+      await page.locator('.switch').uncheck();
+      await page.locator('.ov-range').fill('80');
+      assert.equal(await overlay.evaluate(el => el.style.opacity),'0');
+      await page.locator('.switch').check();
+      assert.equal(await overlay.evaluate(el => el.style.opacity),'0.8');
+    } else {
+      assert.equal(await overlay.count(), 0);
+    }
     await page.locator('#historyInput').fill('Summarize the evidence.');
     await page.locator('#historyInput').press('Enter');
     await page.getByText('CASE READY',{exact:true}).waitFor();
@@ -157,7 +167,7 @@ const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
     await page.getByText('SERVER UNAVAILABLE',{exact:true}).waitFor();
     await page.getByRole('button',{name:'Models and tools',exact:true}).click();
     await page.locator('#reconnect').click();
-    await page.getByText('READY FOR STUDY',{exact:true}).waitFor();
+    await checkIdleHeader();
     check('offline startup and reconnection');
     assert.deepEqual(errors,[]);
     check('no browser JavaScript errors');

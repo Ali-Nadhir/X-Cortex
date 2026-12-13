@@ -20,7 +20,7 @@ import time
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-CLIENT = r"D:\software\cond\envs\qwen\python.exe"
+CLIENT = sys.executable
 COHORT_PATH = Path("benchmarks/hint120-v1")
 RUN_ID = "hint120-v1"
 SEED = "xcortex-hint120-v1"

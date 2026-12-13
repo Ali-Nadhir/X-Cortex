@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from xcortex.cloud.account import child_environment, require_account_environment, verify_workspace, RESEARCH_ENVIRONMENT
 
-PYTHON = Path(r"D:\software\cond\envs\qwen\python.exe")
+PYTHON = Path(sys.executable)
 VOLUMES = ("xcortex-research-weights", "xcortex-research-data", "xcortex-research-output")
 WORK = ROOT / "temp" / "modal-storage"
 

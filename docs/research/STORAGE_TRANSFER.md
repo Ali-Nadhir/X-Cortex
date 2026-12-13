@@ -1,6 +1,6 @@
 # Modal research storage transfer
 
-Date: 3 November 2026. Workspace: `ali-nadhir1999`; credential profile: `action-experiment`; environment: `xcortex-research`.
+Transfer date: 3 November 2026.
 
 Three **VolumeFS v2** volumes were created through the SDK, without the website:
 
@@ -18,9 +18,9 @@ MedGemma and MedSigLIP were uploaded from the existing local weights. Three publ
 
 `src/xcortex/cloud/assets.py` builds an explicit allowlist and records each source/destination, byte count, SHA256 and modification time. It excludes credentials, hidden Hub caches, CPU offload files, unrelated figures, archives and Windows Chroma databases.
 
-`infra/modal_storage.py` uses the existing Qwen SDK in an isolated child. It verifies the workspace first and removes inherited credential overrides. Uploads use `force=False`. Existing files are skipped only as upload operations: their contents must still pass verification, so a same-size wrong file is rejected rather than trusted or overwritten.
+`infra/modal_storage.py` uses the Modal SDK in an isolated child. It verifies the workspace first and removes inherited credential overrides. Uploads use `force=False`. Existing files are skipped only as upload operations: their contents must still pass verification, so a same-size wrong file is rejected rather than trusted or overwritten.
 
-The default `--verification cpu` method uses `infra/modal_storage_hash.py`: one temporary, bounded CPU function mounts exactly the weights and data volumes read-only and hashes every planned regular file in chunks. Actual SHA256 and byte counts must match the local manifest, both inside the verifier and in the client result check. The function uses a standalone Python 3.10 standard-library image matching the Qwen client, one CPU, 512 MiB RAM, a 600-second timeout, no retries and automatic shutdown. Source inclusion is disabled; only the self-contained serialized function and remote asset identities are sent. No credentials, local source directories or model inference dependencies are included. No GPU or medical inference is started.
+The default `--verification cpu` method uses `infra/modal_storage_hash.py`: one temporary, bounded CPU function mounts exactly the weights and data volumes read-only and hashes every planned regular file in chunks. Actual SHA256 and byte counts must match the local manifest, both inside the verifier and in the client result check. The function uses a standalone Python 3.10 standard-library image matching the original client, one CPU, 512 MiB RAM, a 600-second timeout, no retries and automatic shutdown. Source inclusion is disabled; only the self-contained serialized function and remote asset identities are sent. No credentials, local source directories or model inference dependencies are included. No GPU or medical inference is started.
 
 The alternative `--verification readback` method streams every planned file through `Volume.read_file()` to the local client and checks the same SHA256/size values. It avoids a verifier container but downloads the full asset set. Volume listing alone supplies no SHA256 and is insufficient for either method.
 
@@ -30,16 +30,15 @@ The operation writes progress, per-file verification records and a receipt under
 
 The 3 November transfer is complete. Run at most one writer against a transfer plan; these commands support later preparation, resumption or re-verification.
 
-```powershell
-$modalPython = 'D:\software\cond\envs\qwen\python.exe'
+```sh
 # Idempotent storage creation in the verified research workspace:
-& $modalPython infra/modal_storage.py init
+python infra/modal_storage.py init
 # Upload absent files, then hash all stored contents in one CPU-only function:
-& $modalPython infra/modal_storage.py upload --verification cpu
+python infra/modal_storage.py upload --verification cpu
 # Recheck every stored file without changing model/data contents:
-& $modalPython infra/modal_storage.py verify --verification cpu
+python infra/modal_storage.py verify --verification cpu
 # Alternative: hash full streamed readback on the local client:
-& $modalPython infra/modal_storage.py verify --verification readback
+python infra/modal_storage.py verify --verification readback
 ```
 
 These commands reuse `temp/modal-storage/assets.json`. The local-only preparation call is `prepare_assets(project_root, project_root / 'temp/modal-storage')`; preserve its output before transferring. Each transfer child has finite time limits. Partial runs can be restarted: completed remote files are verified and retained, absent files are uploaded, and conflicts stop rather than overwrite.
@@ -48,10 +47,8 @@ This is file-transfer verification, not model inference, dataset eligibility rev
 
 ## Execution state
 
-Completed on **3 November 2026** in workspace `ali-nadhir1999`, environment `xcortex-research`. Local proof `temp/modal-storage/verification.json` has `state=complete`, **1,383 verified files / 13,299,733,288 verified bytes**, and complete per-file SHA256/size records matching `temp/modal-storage/assets.json` exactly.
+Completed on **3 November 2026**. Local proof `temp/modal-storage/verification.json` has `state=complete`, **1,383 verified files / 13,299,733,288 verified bytes**, and complete per-file SHA256/size records matching `temp/modal-storage/assets.json` exactly.
 
 The independently checked receipt is `/transfers/20261103T112819954324Z.json` in `xcortex-research-output`; its SHA256 is `3f5995093930efd06681b298f2d973000b47f100c44282af98ec82a3f786a3fd`. The client read back this receipt successfully before recording completion.
 
 The storage step used **three temporary CPU function calls**: an initial single-shard hash probe (4,961,251,752 bytes, 47.594 seconds including startup; proof `temp/modal-storage/cpu-preflight.json`), one three-artifact public fetch, and the final complete hash verification. It used **zero GPU functions and no medical-model inference**. The final receipt's `cpu_verification_functions_started=1` counts its own final verification run, not the earlier probe or fetch. Focused storage transfer/hash/fetch checks passed **31 tests**, with **Pyright 0 errors** for the storage code.
-
-The research inference image, real GPU full-context completion, final reference bank, detector selection and frozen evaluation cohort/protocol remain pending. Completed storage verification is not a model-quality or benchmark result.

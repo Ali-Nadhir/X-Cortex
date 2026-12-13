@@ -11,7 +11,7 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
-CLIENT = r"D:\software\cond\envs\qwen\python.exe"
+CLIENT = sys.executable
 COHORT_PATH = Path("benchmarks/hint120-v1")
 RUN_ID = "union120-v1"
 

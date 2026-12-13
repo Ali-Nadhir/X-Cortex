@@ -14,7 +14,7 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
-CLIENT = r"D:\software\cond\envs\qwen\python.exe"
+CLIENT = sys.executable
 DATASET = Path("benchmarks/chestxdet/d82eb07e66aae1423ba2502522bafaf10cdceb0d")
 ANNOTATION_SHA = "1de7dc214e1436e37868b0f035c1c000da3510ea86dac6621fe412d542eabd3c"
 SCREEN = Path("detector-screen/chestxdet-dev20-screen-v1/screen.json")

@@ -14,7 +14,7 @@ from xcortex.cloud.account import (
     child_environment, require_account_environment, verified_modal_command, verify_workspace,
 )
 
-QWEN_PYTHON = Path(r"D:\software\cond\envs\qwen\python.exe")
+CLIENT_PYTHON = Path(sys.executable)
 
 
 def child(mode: str, arguments: list[str]) -> int:
@@ -39,10 +39,10 @@ def main(argv: list[str] | None = None) -> int:
     arguments = args.arguments[1:] if args.arguments[:1] == ["--"] else args.arguments
     if args.action.startswith("_"):
         return child(args.action, arguments)
-    if not QWEN_PYTHON.is_file():
-        parser.error("The configured Qwen Python is unavailable")
+    if not CLIENT_PYTHON.is_file():
+        parser.error("The current Python executable is unavailable")
     env = child_environment(root=ROOT, research_environment=args.action == "modal")
-    command = [str(QWEN_PYTHON), str(Path(__file__).resolve()), "_verify" if args.action == "verify" else "_modal", *arguments]
+    command = [str(CLIENT_PYTHON), str(Path(__file__).resolve()), "_verify" if args.action == "verify" else "_modal", *arguments]
     if args.action == "verify":
         result = subprocess.run(command, cwd=ROOT, env=env, text=True, capture_output=True, timeout=90)
         if result.returncode:
